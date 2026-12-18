@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'providers/app_state.dart';
 import 'screens/home_screen.dart';
-import 'screens/linked_job_screen.dart';
+import 'screens/jobs/linked_job_screen.dart';
 import 'theme/app_theme.dart';
 
 class FreelanceFinderApp extends StatelessWidget {

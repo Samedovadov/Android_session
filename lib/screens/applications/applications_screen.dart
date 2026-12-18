@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/app_state.dart';
-import '../widgets/application_button.dart';
-import '../widgets/empty_state.dart';
-import 'job_details_screen.dart';
+import '../../providers/app_state.dart';
+import '../../widgets/application_button.dart';
+import '../../widgets/empty_state.dart';
+import '../jobs/job_details_screen.dart';
 
 class ApplicationsScreen extends StatelessWidget {
   const ApplicationsScreen({super.key});

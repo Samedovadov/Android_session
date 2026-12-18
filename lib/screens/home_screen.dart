@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/app_state.dart';
-import 'applications_screen.dart';
-import 'favorites_screen.dart';
-import 'jobs_screen.dart';
-import 'settings_screen.dart';
+import 'applications/applications_screen.dart';
+import 'favorites/favorites_screen.dart';
+import 'jobs/jobs_screen.dart';
+import 'settings/settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

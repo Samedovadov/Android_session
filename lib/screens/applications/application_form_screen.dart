@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models/job.dart';
-import '../providers/app_state.dart';
+import '../../models/job.dart';
+import '../../providers/app_state.dart';
 
 class ApplicationFormScreen extends StatefulWidget {
   const ApplicationFormScreen({super.key, required this.job});

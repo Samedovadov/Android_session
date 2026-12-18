@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:freelance_finder/providers/app_state.dart';
 import 'package:freelance_finder/data/demo_jobs.dart';
-import 'package:freelance_finder/screens/settings_screen.dart';
+import 'package:freelance_finder/screens/settings/settings_screen.dart';
 
 void main() {
   testWidgets('Edits and restores name; clearing requires confirmation', (

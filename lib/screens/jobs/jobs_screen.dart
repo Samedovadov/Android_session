@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../data/demo_jobs.dart';
-import '../models/job.dart';
-import '../widgets/empty_state.dart';
-import '../widgets/job_card.dart';
-import '../widgets/job_filters.dart';
+import '../../data/demo_jobs.dart';
+import '../../models/job.dart';
+import '../../widgets/empty_state.dart';
+import '../../widgets/job_card.dart';
+import '../../widgets/job_filters.dart';
 
 class JobsScreen extends StatefulWidget {
   const JobsScreen({super.key});

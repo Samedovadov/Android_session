@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:freelance_finder/app.dart';
 import 'package:freelance_finder/data/demo_jobs.dart';
 import 'package:freelance_finder/providers/app_state.dart';
-import 'package:freelance_finder/screens/linked_job_screen.dart';
+import 'package:freelance_finder/screens/jobs/linked_job_screen.dart';
 
 void main() {
   testWidgets('Cold deep link preserves a back route to the catalog', (

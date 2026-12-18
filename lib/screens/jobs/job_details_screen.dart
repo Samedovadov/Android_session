@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../models/job.dart';
-import '../widgets/application_button.dart';
-import '../widgets/favorite_button.dart';
-import '../widgets/job_icon.dart';
-import '../widgets/job_skills.dart';
+import '../../models/job.dart';
+import '../../widgets/application_button.dart';
+import '../../widgets/favorite_button.dart';
+import '../../widgets/job_icon.dart';
+import '../../widgets/job_skills.dart';
 
 class JobDetailsScreen extends StatelessWidget {
   const JobDetailsScreen({super.key, required this.job});

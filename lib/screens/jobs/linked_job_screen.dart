@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../data/demo_jobs.dart';
+import '../../data/demo_jobs.dart';
 import 'job_details_screen.dart';
 
 String? jobIdFromLink(String value) {

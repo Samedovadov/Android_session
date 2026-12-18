@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:freelance_finder/models/job.dart';
 import 'package:freelance_finder/providers/app_state.dart';
-import 'package:freelance_finder/screens/favorites_screen.dart';
-import 'package:freelance_finder/screens/job_details_screen.dart';
+import 'package:freelance_finder/screens/favorites/favorites_screen.dart';
+import 'package:freelance_finder/screens/jobs/job_details_screen.dart';
 
 void main() {
   testWidgets(

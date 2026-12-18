@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/app_state.dart';
-import '../widgets/empty_state.dart';
-import '../widgets/job_card.dart';
+import '../../providers/app_state.dart';
+import '../../widgets/empty_state.dart';
+import '../../widgets/job_card.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});

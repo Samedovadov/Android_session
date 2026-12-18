@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/job.dart';
 import '../providers/app_state.dart';
-import '../screens/job_details_screen.dart';
+import '../screens/jobs/job_details_screen.dart';
 import 'favorite_button.dart';
 import 'job_icon.dart';
 import 'job_skills.dart';

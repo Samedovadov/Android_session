@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/job.dart';
 import '../providers/app_state.dart';
-import '../screens/application_form_screen.dart';
+import '../screens/applications/application_form_screen.dart';
 
 class ApplicationButton extends StatelessWidget {
   const ApplicationButton({super.key, required this.job});
