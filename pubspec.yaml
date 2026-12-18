@@ -1,5 +1,5 @@
 name: freelance_finder
-description: "Freelance catalog with local JSON and saved preferences."
+description: "Freelance catalog with local JSON and saved proposals."
 publish_to: 'none'
 version: 1.0.0+1
 environment:
@@ -13,5 +13,31 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 flutter:
   uses-material-design: true
+flutter_native_splash:
+  color: "#F6F8F7"
+  color_dark: "#121B17"
+  image: assets/app_icon.png
+  android: true
+  ios: false
+  web: true
+  android_12:
+    color: "#F6F8F7"
+    color_dark: "#121B17"
+    image: assets/app_icon.png
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/app_icon.png
+  adaptive_icon_background: "#246B56"
+  adaptive_icon_foreground: assets/app_icon.png
+  web:
+    generate: true
+    image_path: assets/app_icon.png
+    background_color: "#246B56"
+    theme_color: "#246B56"
+
+
