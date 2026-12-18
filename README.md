@@ -1,39 +1,83 @@
 # Freelance Finder
 
-Flutter app for discovering freelance projects. Android and Web targets.
+Учебное Flutter-приложение для поиска фриланс-заказов и подготовки локальных предложений.
 
-## Completed milestone
-- Modular Material 3 application and three-tab navigation.
-- Catalog of three clearly labeled demo jobs with budgets and skill tags.
-- Job details route with return navigation.
-- Typed Job model with safe numeric JSON conversion.
-- Navigation widget test at 320 x 568: passed.
+## Возможности
 
-## Verification
-Run flutter pub get, flutter test, and flutter run.
-Flutter test passes. flutter analyze currently crashes in the local Dart SDK
-analysis server; static analysis is not yet verified.
+- Поиск с задержкой 350 мс, фильтры категорий и детали заказа с Hero-переходом.
+- Избранное со счётчиком и сохранением на устройстве.
+- Отклики: сообщение, цена, срок, редактирование и отзыв.
+- Настройки: имя, светлая/тёмная тема, очистка избранного.
+- Ссылки на заказы, своя иконка и заставка.
 
-## Next milestones
-REST API and loading/error/retry; Provider favorites and cross-screen badge;
-theme and offline persistence; debounce search; deep links; secure storage;
-icon and splash; screenshots and defense guide.
+Заказы вымышленные, хранятся в локальном JSON. Приложение работает без интернета.
+Отклики сохраняются на устройстве и заказчикам не отправляются. Авторизации и API нет.
 
-Demo fixtures are temporary. API, persistence and bonuses are not complete.
+## Запуск
 
-## REST API milestone
-The catalog now uses real HTTP requests to the included Dart server.
-Start from the project root:
-  dart run server/server.dart
+Нужен Flutter SDK с Dart ^3.13.2 и Android-устройство/эмулятор либо браузер.
 
-Web default: http://127.0.0.1:8080/jobs
-Override with:
-  flutter run --dart-define=JOBS_API_URL=https://YOUR-HOST/jobs
+```sh
+flutter pub get
+flutter run
+```
 
-Android emulator uses http://10.0.2.2:8080/jobs for local development.
-Production deployment must use HTTPS. No cloud endpoint has been deployed yet;
-the cloud REST API exam requirement remains pending.
-The server accepts PORT, exposes GET /jobs and GET /health, and allows browser CORS.
+Для браузера: `flutter run -d edge`. На Windows для Android-сборки используйте путь без кириллицы.
 
-Verified: both Flutter tests pass, including HTTP failure/retry and numeric parsing.
-The catalog includes loading, success, empty, error and retry states, and pull-to-refresh.
+## Использование
+
+Откройте заказ, добавьте его в избранное или нажмите «Откликнуться».
+Укажите текст, цену и срок; предложение появится во вкладке «Отклики».
+Тема, имя, избранное и предложения восстанавливаются после полного закрытия.
+Ссылка на первый заказ: `narxoz://store/product/1`.
+
+## Структура
+
+```text
+lib/
+  main.dart               запуск и загрузка сохранений
+  app.dart                темы и маршруты
+  data/                   локальный JSON
+  models/                 заказ и предложение
+  providers/              общее состояние и сохранение
+  screens/
+    home_screen.dart      вкладки приложения
+    jobs/                 каталог, детали и открытие по ссылке
+    favorites/            избранное
+    applications/         отклики и форма
+    settings/             настройки
+  widgets/                общие карточки, кнопки и фильтры
+  theme/                  оформление
+```
+
+`android/` и `web/` — файлы платформ; `assets/` — иконка и скриншоты; `test/` — проверки.
+`pubspec.yaml` и `pubspec.lock` содержат зависимости. Служебные кеши исключены через `.gitignore`.
+
+## Зависимости
+
+| Пакет | Версия | Назначение |
+|---|---|---|
+| Flutter / Dart | Flutter SDK, Dart ^3.13.2 | Интерфейс и язык |
+| provider | ^6.1.6 | Общее состояние |
+| shared_preferences | ^2.5.6 | Сохранение данных |
+| flutter_test | Flutter SDK | Тесты |
+| flutter_lints | ^6.0.0 | Анализ кода |
+| flutter_native_splash | ^2.4.8 | Генерация заставки |
+| flutter_launcher_icons | ^0.14.4 | Генерация иконки |
+
+## Проверка и сборка
+
+```sh
+dart analyze
+flutter test
+flutter build apk --debug
+flutter build web
+```
+
+## Скриншоты
+
+![Избранное](assets/screenshots/favorites.png)
+![Детали заказа](assets/screenshots/details.png)
+![Настройки](assets/screenshots/settings.png)
+![Отклики](assets/screenshots/applications.png)
+
