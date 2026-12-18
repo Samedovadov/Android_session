@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'providers/app_state.dart';
 import 'screens/home_screen.dart';
+import 'screens/linked_job_screen.dart';
 import 'theme/app_theme.dart';
 
 class FreelanceFinderApp extends StatelessWidget {
@@ -17,7 +18,34 @@ class FreelanceFinderApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: state.dark ? ThemeMode.dark : ThemeMode.light,
-      home: const HomeScreen(),
+      onGenerateInitialRoutes: (name) {
+        final id = jobIdFromLink(name);
+        return [
+          MaterialPageRoute<void>(
+            settings: const RouteSettings(name: '/'),
+            builder: (_) => const HomeScreen(),
+          ),
+          if (id != null)
+            MaterialPageRoute<void>(
+              settings: RouteSettings(name: name),
+              builder: (_) => LinkedJobScreen(jobId: id),
+            ),
+        ];
+      },
+      onGenerateRoute: (settings) {
+        if (settings.name == '/') {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const HomeScreen(),
+          );
+        }
+        final id = jobIdFromLink(settings.name ?? '');
+        if (id == null) return null;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LinkedJobScreen(jobId: id),
+        );
+      },
     );
   }
 }
