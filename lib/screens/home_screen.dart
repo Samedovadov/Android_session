@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/app_state.dart';
+import 'applications_screen.dart';
 import 'favorites_screen.dart';
 import 'jobs_screen.dart';
 import 'settings_screen.dart';
@@ -15,10 +16,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-  static const _titles = ['Заказы', 'Избранное', 'Настройки'];
+  static const _titles = ['Заказы', 'Избранное', 'Мои отклики', 'Настройки'];
   static const _screens = [
     JobsScreen(),
     FavoritesScreen(),
+    ApplicationsScreen(),
     SettingsScreen(),
   ];
 

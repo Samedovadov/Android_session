@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/job.dart';
+import '../providers/app_state.dart';
 import '../screens/job_details_screen.dart';
 import 'favorite_button.dart';
 import 'job_icon.dart';
@@ -19,6 +21,7 @@ class JobCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final application = context.watch<AppState>().applicationFor(job.id);
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return Card(
@@ -62,6 +65,13 @@ class JobCard extends StatelessWidget {
               Text('Бюджет', style: text.bodySmall),
               const SizedBox(height: 4),
               Text(job.budgetLabel, style: text.titleLarge),
+              if (application != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  'Ваш отклик: ${application.status}',
+                  style: TextStyle(color: colors.primary),
+                ),
+              ],
             ],
           ),
         ),
