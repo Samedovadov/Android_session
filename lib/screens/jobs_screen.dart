@@ -1,103 +1,83 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../data/demo_jobs.dart';
 import '../models/job.dart';
-import '../services/job_api.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/job_card.dart';
+import '../widgets/job_filters.dart';
 
 class JobsScreen extends StatefulWidget {
-  const JobsScreen({super.key, this.api});
-  final JobApi? api;
+  const JobsScreen({super.key});
 
   @override
   State<JobsScreen> createState() => _JobsScreenState();
 }
 
 class _JobsScreenState extends State<JobsScreen> {
-  late final JobApi _api = widget.api ?? JobApi();
-  late Future<List<Job>> _jobs = _api.fetchJobs();
+  final _searchController = TextEditingController();
+  String _searchText = '';
+  String? _selectedCategory;
+  Timer? _searchTimer;
 
-  Future<void> _reload() async {
-    final next = _api.fetchJobs();
-    setState(() {
-      _jobs = next;
+  void _changeSearch(String value) {
+    _searchTimer?.cancel();
+    _searchTimer = Timer(const Duration(milliseconds: 350), () {
+      if (mounted) setState(() => _searchText = value.trim().toLowerCase());
     });
-    try {
-      await next;
-    } catch (_) {
-      // FutureBuilder presents the error and retry action.
-    }
+  }
+
+  List<Job> _filterJobs() {
+    return demoJobs.where((job) {
+      final matchesCategory =
+          _selectedCategory == null || job.category == _selectedCategory;
+      final text = '${job.title} ${job.description} ${job.skills.join(' ')}';
+      return matchesCategory && text.toLowerCase().contains(_searchText);
+    }).toList();
   }
 
   @override
   void dispose() {
-    if (widget.api == null) _api.close();
+    _searchTimer?.cancel();
+    _searchController.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<Job>>(
-    future: _jobs,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      if (snapshot.hasError) {
-        return Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.wifi_off, size: 48),
-                const SizedBox(height: 16),
-                Text(snapshot.error.toString(), textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: _reload,
-                  icon: const Icon(Icons.refresh),
-                  label: const Text('Повторить'),
-                ),
-              ],
-            ),
-          ),
+  Widget build(BuildContext context) {
+    final jobs = _filterJobs();
+    final categories = demoJobs.map((job) => job.category).toSet().toList()
+      ..sort();
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: jobs.isEmpty ? 2 : jobs.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return JobFilters(
+            controller: _searchController,
+            categories: categories,
+            selectedCategory: _selectedCategory,
+            resultCount: jobs.length,
+            onSearchChanged: _changeSearch,
+            onCategoryChanged: (category) =>
+                setState(() => _selectedCategory = category),
+          );
+        }
+        if (jobs.isEmpty) {
+          return const EmptyState(
+            icon: Icons.search_off,
+            title: 'Заказы не найдены',
+            description: 'Измените поиск или категорию.',
+          );
+        }
+        final job = jobs[index - 1];
+        return Padding(
+          key: ValueKey(job.id),
+          padding: const EdgeInsets.only(bottom: 12),
+          child: JobCard(job: job),
         );
-      }
-      final jobs = snapshot.data!;
-      return RefreshIndicator(
-        onRefresh: _reload,
-        child: jobs.isEmpty
-            ? ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: const [
-                  SizedBox(height: 80),
-                  EmptyState(
-                    icon: Icons.work_outline,
-                    title: 'Заказов пока нет',
-                    description: 'Потяните вниз, чтобы обновить список.',
-                  ),
-                ],
-              )
-            : ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Text(
-                    'Найдите свой следующий проект',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text('Учебные заказы • суммы в тенге'),
-                  const SizedBox(height: 16),
-                  ...jobs.map(
-                    (job) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: JobCard(job: job),
-                    ),
-                  ),
-                ],
-              ),
-      );
-    },
-  );
+      },
+    );
+  }
 }

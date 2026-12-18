@@ -17,6 +17,21 @@ class Job {
   final String description;
   final List<String> skills;
 
+  String get budgetLabel {
+    final digits = budget == budget.roundToDouble() ? 0 : 2;
+    return '${budget.toStringAsFixed(digits)} ₸';
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'client': client,
+    'budget': budget,
+    'category': category,
+    'description': description,
+    'skills': skills,
+  };
+
   factory Job.fromJson(Map<String, dynamic> json) => Job(
     id: json['id'] as String,
     title: json['title'] as String,
